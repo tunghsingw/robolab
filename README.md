@@ -1,6 +1,6 @@
 # Microduck 具身智能学习笔记
 
-> **现状:阶段 0 已完成;阶段 1「学会看」进行中,下一步做 `experiments/stage1_observe.md` 第六节的练习 1。**
+> **现状:阶段 0 已完成;阶段 1「学会看」进行中,下一步做 `experiments/stage1_observe.md` 第六节的练习 1。本地环境和阶段 1 素材目前都已删除,开始前先按第四节「本地环境现状与恢复」重新生成。**
 
 这份文件回答三个问题:**我在学什么、学到哪了、日常怎么操作。**
 从零搭环境看 [`INSTALL.md`](INSTALL.md);每条命令怎么用看 [`experiments/stage0_commands.md`](experiments/stage0_commands.md);给 AI 助手的规则看 [`AGENTS.md`](AGENTS.md)。
@@ -94,12 +94,31 @@ microduck 是教具不是终点——重点是"换一台机器人时这套方法
 | 项 | 值 |
 |---|---|
 | 机器 | Windows 11,RTX 3060 Laptop **6 GB 显存**,驱动 610.60。6 GB 决定了训练从 1024 环境起步,别开 4096 |
-| Windows 侧 | 仓库 `D:\robot\robolab\`;Python 3.12.6;uv 0.12.13(已在 PATH);torch 2.9.1+cu128(靠补丁 02 的 cu128 索引);warp 1.12.0 |
+| Windows 侧 | Python 3.12.6、uv 0.12.13(已在 PATH)、git 已装。**目前没有 robolab 的 clone 和训练环境**(已删),重建后仓库在 `D:\robot\robolab\`,torch 2.9.1+cu128(靠补丁 02 的 cu128 索引)、warp 1.12.0 |
 | WSL 侧 | Ubuntu 24.04(rootfs 导入到 `D:/wsl/Ubuntu`,用户 `robot`,免密 sudo)。**目前没有 robolab 的 clone 和训练环境**(已删),要用时按 `INSTALL.md` 重建,仓库放 `~/robolab/`(**必须在 WSL 自己的文件系统,不能放 `/mnt/d`**) |
 | 训练栈 | mjlab **1.3.0**(PyPI,`microduck_rl` 写死)、rsl_rl 5.0.1、mujoco 3.10.0、BAM 1.0.1(git 分支);`src/mjlab` 参考 clone 已锁到 v1.3.0 与之一致 |
 | 两侧分工 | **日常在 Windows**:训练、回放、曲线面板、导出、推理。WSL 同样能训练和回放(1024 环境:WSL 2.24 s/轮,Windows 2.38 s/轮,差 6%),以后的 duck-sim 只能在 WSL |
 | 网络 | WSL 已切 mirrored 模式:Windows 的本机代理(127.0.0.1:7890)在 WSL 可用;WSL 里开的网页(8080、6006)Windows 浏览器直接开 `localhost:<端口>` |
 | 第三处 | 讨论沙箱:AI 助手在一台独立 Ubuntu 上读代码、写文档,不跑真实负载。三处都是 `github.com/tunghsingw/robolab` 的 clone,分工与同步见 `AGENTS.md` |
+
+### 本地环境现状与恢复
+
+**现状**:为了腾空间,Windows(`D:\robot` 整个目录)和 WSL 上的 clone、训练环境、训练存档、官方策略、相机环境都已删除。自己写的东西全在 GitHub;本地只有讨论沙箱留着一份 clone。
+
+**恢复 = 重新生成,不是还原备份。** 缓存、环境、上游代码、官方策略、训练存档都不备份,每一样都按仓库里记好的来源再做出来:
+
+| 步 | 生成什么 | 怎么做 | 代价 |
+|---|---|---|---|
+| 1 | 仓库 | `INSTALL.md` 2.1–2.2(git、uv 已装,直接从 2.2 开始) | 几秒 |
+| 2 | 上游代码 `src\` | `INSTALL.md` 2.3–2.4:按 `upstream.repos` 拉取,再打 `patches\` | 约 0.3 GB |
+| 3 | 训练环境 `.venv` | `INSTALL.md` 2.5,版本由 `uv.lock` 锁定 | 下载约 5 GB |
+| 4 | 官方策略 | `INSTALL.md` 2.6(Hugging Face) | 10 MB |
+| 5 | 验证 | `INSTALL.md` 2.7:`run_infer.ps1` 能让鸭子站稳 | — |
+| 6 | 阶段 1 素材(两个 run) | 阶段 0 第六节正式训练,`--env.scene.num-envs 1024`,一个训满 50000 轮(不写 `max-iterations` 就是 50000)、一个训 12500 轮。用途见 `experiments/stage1_observe.md` 开头 | 约 33 小时 + 8 小时 |
+| 7 | 相机环境(用相机时) | `camera/README.md`「环境搭建」,版本由 `camera/requirements.txt` 锁定 | 约 0.2 GB |
+| 8 | WSL(用 duck-sim 时) | `INSTALL.md` 第 3 节 | — |
+
+第 6 步训出的 run 目录名带新的时间戳,训完记进 `experiments/runs.md`。阶段 1 课程里的读数来自原来的 run,和重训的会有出入(训练有随机性),以自己的 run 为准。
 
 ## 五、日常操作:推理脚本
 

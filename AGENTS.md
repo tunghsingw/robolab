@@ -6,13 +6,13 @@
 
 ## 一、三处环境,各管一摊
 
-**三处用的都是 `github.com/tunghsingw/robolab` 的 clone,目录结构完全相同**,只是工作区根不同。WSL 目前没有 clone(见下表):
+**三处用的都是 `github.com/tunghsingw/robolab` 的 clone,目录结构完全相同**,只是工作区根不同。**Windows 和 WSL 目前都没有 clone**(见下表),只有讨论沙箱留着一份:
 
 | 环境 | 工作区根 | 负责什么 |
 |---|---|---|
 | **讨论沙箱**(agent 在这) | agent 的工作目录 | 读代码、改脚本、写文档。**不跑任何真实负载** |
-| **Windows 11 原生**(PowerShell) | `D:\robot\robolab\` | **当前日常主力**:训练、回放、曲线面板(TensorBoard)、导出、推理(`run_infer*.ps1`)都在这边做,阶段课程里的命令以它为准 |
-| **WSL2 Ubuntu 24.04**(用户 `robot`) | `~/robolab/`(**目前没有**) | 同样能训练、回放、导出(速度与 Windows 相差 6%);以后的 duck-sim 只能在这。**clone、训练环境、存档目前都已删除**,要用时按 `INSTALL.md` 重建 |
+| **Windows 11 原生**(PowerShell) | `D:\robot\robolab\`(**目前没有**) | **clone、训练环境、存档目前都已删除**,要用时按 `README.md`「本地环境现状与恢复」重新生成。重建后是日常主力:训练、回放、曲线面板(TensorBoard)、导出、推理(`run_infer*.ps1`)都在这边做,阶段课程里的命令以它为准 |
+| **WSL2 Ubuntu 24.04**(用户 `robot`) | `~/robolab/`(**目前没有**) | 同样能训练、回放、导出(速度与 Windows 相差 6%);以后的 duck-sim 只能在这。**clone、训练环境、存档目前都已删除**,要用时按 `INSTALL.md` 第 3 节重建 |
 
 硬件、版本号、路径等环境事实只在 `README.md`「环境一览」记一份,本文件不重复。
 

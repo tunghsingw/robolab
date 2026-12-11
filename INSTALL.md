@@ -57,8 +57,11 @@ uv --version
 ### 2.2 clone 学习仓库
 
 ```powershell
-cd D:\robot ; git clone https://github.com/tunghsingw/robolab.git
+New-Item -ItemType Directory -Force D:\robot | Out-Null ; cd D:\robot ; git clone https://github.com/tunghsingw/robolab.git
+cd D:\robot\robolab ; git config --local user.name tunghsingw ; git config --local user.email tunghsingw@163.com
 ```
+
+第二行设提交者身份(只对本仓库生效),以后在这台机器上提交的作者都是它。
 
 ### 2.3 拉上游仓库
 
