@@ -4,13 +4,13 @@
 
 ## 官方策略(不进 git,下载方法见 `INSTALL.md` 2.6;许可 Apache-2.0)
 
-`alpha_walking` / `alpha_stand` / `alpha_sitstand` / `alpha_ground_pick` / `ball_kick_left` / `ball_kick_right` / `roller` / `roller_crouch` / `roulade`(均为 `.onnx`)+ `manifest.json`。`run_infer.ps1` 用的就是这一组。
+`alpha_walking` / `alpha_stand` / `alpha_sitstand` / `alpha_ground_pick` / `ball_kick_left` / `ball_kick_right` / `roller` / `roller_crouch` / `roulade`(均为 `.onnx`)+ `manifest.json`。`run_infer.ps1` 用的就是这一组,另外三个 `run_infer*.ps1` 的站立、坐站、翻滚槽位也用它们。**目前没有下载**,跑任何推理脚本前先按 `INSTALL.md` 2.6 下载。
 
 ## 自训策略与基准(进 git)
 
 | 文件 | 来源 | 用在哪 |
 |---|---|---|
-| `2026-09-16_09-07-17_velocity.onnx` | run `2026-09-16_09-07-17` 的 `model_62499`(文件内嵌存档标记,已确认) | `run_infer2.ps1` |
+| `2026-09-16_09-07-17_velocity.onnx` | run `2026-09-16_09-07-17` 的 `model_62499`(文件内嵌存档标记,已确认;该存档已删) | `run_infer2.ps1` |
 | `my_walking.onnx` | **来源存疑**:文件里没有存档标记;推测出自 `2026-09-15_12-26-40`(12500 轮),未证实 | `run_infer1.ps1` |
 | `untrained_random.onnx` | 用正常导出路径导 `model_0.pt`(训练的真实起点,随机初始网络) | `run_infer0.ps1` 默认模式 |
 | `untrained_zero.onnx` | 把 `untrained_random.onnx` 的输出层权重清零制成(onnx 库改图,已验证输出恒 0) | `run_infer0.ps1 zero` |

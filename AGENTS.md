@@ -4,15 +4,15 @@
 > 换一台机器、换一个对话,只要读这份文件就能接上。
 > 训练/奖励/sim2real 的经验看 `src/microduck_rl/AGENTS.md`;学习目标和进度看 `README.md`;命令看 `experiments/stage0_commands.md`。
 
-## 一、三处 clone,各管一摊
+## 一、三处环境,各管一摊
 
-**三处都是 `github.com/tunghsingw/robolab` 的 clone,目录结构完全相同**,只是工作区根不同:
+**三处用的都是 `github.com/tunghsingw/robolab` 的 clone,目录结构完全相同**,只是工作区根不同。WSL 目前没有 clone(见下表):
 
 | 环境 | 工作区根 | 负责什么 |
 |---|---|---|
 | **讨论沙箱**(agent 在这) | agent 的工作目录 | 读代码、改脚本、写文档。**不跑任何真实负载** |
 | **Windows 11 原生**(PowerShell) | `D:\robot\robolab\` | **当前日常主力**:训练、回放、曲线面板(TensorBoard)、导出、推理(`run_infer*.ps1`)都在这边做,阶段课程里的命令以它为准 |
-| **WSL2 Ubuntu 24.04**(用户 `robot`) | `~/robolab/` | 同样能训练、回放、导出(速度与 Windows 相差 6%);以后的 duck-sim 只能在这。早期训练的存档在这边,已整体复制到 Windows |
+| **WSL2 Ubuntu 24.04**(用户 `robot`) | `~/robolab/`(**目前没有**) | 同样能训练、回放、导出(速度与 Windows 相差 6%);以后的 duck-sim 只能在这。**clone、训练环境、存档目前都已删除**,要用时按 `INSTALL.md` 重建 |
 
 硬件、版本号、路径等环境事实只在 `README.md`「环境一览」记一份,本文件不重复。
 
@@ -37,6 +37,8 @@ Windows ↔ WSL 之间可直接走 `/mnt/d/robot/robolab/...`(WSL 里访问 D �
 ├── patches/                          对上游的适配性修改(唯一记录)
 ├── policies/                         ONNX 策略
 ├── experiments/                      各阶段的课程与记录本(stage0_… 起)
+├── camera/                           D435 深度相机采集脚本(独立 venv,见 camera/README.md)
+├── notes/                            建 robolab 之前的学习笔记与当时的整理规则
 └── src/                          ←   **第三方,整个 git 忽略**,由 upstream.repos 拉取
     ├── microduck/                    上游:Rust 机载运行时 + duck-sim
     ├── microduck_rl/                 上游:训练(logs/ 和 .venv 也在这下面)
@@ -138,7 +140,8 @@ microduck 是教具不是终点。
 | 文档、脚本、`upstream.repos`、`.gitignore`、`patches/`、自训 ONNX、`experiments/` | **git**。沙箱改完 push,真机 `git pull` |
 | `src/` 下的上游代码 | **各自 `vcs import` + `git apply`**。清单钉死 commit,所以三处必然一致 |
 | `.venv/` | **各自 `uv sync`**。平台相关,且 uv 入口内嵌绝对路径,搬过去必失效 |
-| `logs/`(训练输出) | **不走 git**(上 G)。要在另一侧回放时手工整体复制,方法见 `experiments/stage0_commands.md` 第八节;有哪些 run 记在 `experiments/runs.md` |
+| `logs/`(训练输出) | **不走 git**(上 G),**也不备份**:有环境随时能重训,只留当前和后续阶段要用的,用完就删(保留原则见 `experiments/runs.md`)。要在另一侧回放时手工整体复制,方法见 `experiments/stage0_commands.md` 第八节 |
+| 缓存、`.venv`、能重新下载的文件 | **不备份**,随时可删;来源记在仓库里(`upstream.repos`、`uv.lock`、`camera/requirements.txt`、`INSTALL.md` 2.6) |
 
 **XFTP 只剩一个用途**:把真机上未纳入 git 的临时东西(训练日志片段、临时改过的文件)拉给 agent 看。
 需要时再拉,不必常备镜像。
@@ -170,6 +173,7 @@ microduck 是教具不是终点。
 | `CLAUDE.md` | Claude Code | 只有一行 `@AGENTS.md` | 无(纯指针) |
 | `experiments/stage*_*.md` | 人 + agent | 各阶段的课程、记录本与结构图,见第五节 | 各阶段学习内容;**所有命令以 `stage0_commands.md` 为准** |
 | `experiments/runs.md`、`policies/README.md` | 人 + agent | 训练存档清单 / ONNX 策略清单 | 有哪些存档、哪些策略、各自来源 |
+| `notes/` | 人 | 建 robolab 之前的学习笔记(具身智能概述、模块划分、任务闭环)与当时的整理规则 `整理规则.md` | 无(笔记原样保存) |
 
 `GLOSSARY.md` 和 `REFERENCES.md` 是**双方共同查看的认知基线**——统一词汇、统一信息来源,
 也是用户的学习基础。两个文件都只增不删(条目错了就改正并更新核实标记,不要删掉)。

@@ -4,6 +4,8 @@
 
 ## 环境搭建(Windows PowerShell,只做一次)
 
+`.venv` 目前没有建(不备份,随时能重建);版本钉在 `requirements.txt`,照下面几行装回来就是跑通过的那一套。
+
 ```powershell
 cd D:\robot\robolab\camera
 uv venv .venv --python "D:\Programs\Python\Python312\python.exe"   # 必须用系统 Python,原因见下

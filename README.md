@@ -95,7 +95,7 @@ microduck 是教具不是终点——重点是"换一台机器人时这套方法
 |---|---|
 | 机器 | Windows 11,RTX 3060 Laptop **6 GB 显存**,驱动 610.60。6 GB 决定了训练从 1024 环境起步,别开 4096 |
 | Windows 侧 | 仓库 `D:\robot\robolab\`;Python 3.12.6;uv 0.12.13(已在 PATH);torch 2.9.1+cu128(靠补丁 02 的 cu128 索引);warp 1.12.0 |
-| WSL 侧 | Ubuntu 24.04(rootfs 导入到 `D:/wsl/Ubuntu`,用户 `robot`,免密 sudo);仓库 `~/robolab/`(**必须在 WSL 自己的文件系统,不能放 `/mnt/d`**);torch 2.9.1+cu128;warp 1.12.0 |
+| WSL 侧 | Ubuntu 24.04(rootfs 导入到 `D:/wsl/Ubuntu`,用户 `robot`,免密 sudo)。**目前没有 robolab 的 clone 和训练环境**(已删),要用时按 `INSTALL.md` 重建,仓库放 `~/robolab/`(**必须在 WSL 自己的文件系统,不能放 `/mnt/d`**) |
 | 训练栈 | mjlab **1.3.0**(PyPI,`microduck_rl` 写死)、rsl_rl 5.0.1、mujoco 3.10.0、BAM 1.0.1(git 分支);`src/mjlab` 参考 clone 已锁到 v1.3.0 与之一致 |
 | 两侧分工 | **日常在 Windows**:训练、回放、曲线面板、导出、推理。WSL 同样能训练和回放(1024 环境:WSL 2.24 s/轮,Windows 2.38 s/轮,差 6%),以后的 duck-sim 只能在 WSL |
 | 网络 | WSL 已切 mirrored 模式:Windows 的本机代理(127.0.0.1:7890)在 WSL 可用;WSL 里开的网页(8080、6006)Windows 浏览器直接开 `localhost:<端口>` |
@@ -104,6 +104,8 @@ microduck 是教具不是终点——重点是"换一台机器人时这套方法
 ## 五、日常操作:推理脚本
 
 训练、回放、看曲线、续训、导出的命令全部在 `experiments/stage0_commands.md`。本节只讲根目录的推理脚本。
+
+⚠️ 四个脚本都要用官方策略(站立、坐站、翻滚这几个槽位),官方策略不进 git、**目前没有下载**。第一次跑之前先按 `INSTALL.md` 2.6 下载。
 
 ```powershell
 D:\robot\robolab\run_infer.ps1
@@ -162,6 +164,7 @@ MuJoCo 窗口里其它字母键是查看器自带的可视化开关,只改显示
 - `experiments/stage2_reward_ablation.md` — 阶段 2 大纲
 - `experiments/runs.md` — 训练存档清单
 - `policies/README.md` — 策略文件清单
+- `notes/` — 建 robolab 之前的学习笔记(具身智能概述、模块划分、任务闭环)
 - `AGENTS.md` — 三处 clone 的分工与同步约定;给 AI 助手的操作规则和分阶段学习规则
 - `INSTALL.md` — 从零搭建;故障速查
 - `src/microduck_rl/AGENTS.md` — 上游作者的训练 / 奖励设计 / sim2real 经验手册(精华,必读)
